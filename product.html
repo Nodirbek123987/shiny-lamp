@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Product</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="product" id="product"></main>
+
+  <script>
+    const id = new URLSearchParams(location.search).get("id");
+
+    fetch(`https://fakestoreapi.com/products/${id}`)
+      .then(res => res.json())
+      .then(p => {
+        document.getElementById("product").innerHTML = `
+          <div style="padding:40px; display:flex; gap:40px">
+            <img src="${p.image}" style="width:300px; background:white; border-radius:16px"/>
+            <div>
+              <h1>${p.title}</h1>
+              <p style="margin:15px 0; color:#aaa">${p.description}</p>
+              <h2>$${p.price}</h2>
+              <button style="
+                margin-top:20px;
+                padding:14px 30px;
+                border:none;
+                border-radius:14px;
+                cursor:pointer;
+              ">Купить</button>
+            </div>
+          </div>
+          <button onclick='addToCart(${JSON.stringify(p)})'>
+  Добавить в корзину
+</button>
+
+        `;
+      });
+      
+  </script>
+</body>
+</html>
